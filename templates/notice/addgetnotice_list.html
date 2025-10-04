@@ -1,0 +1,58 @@
+{% extends "base/addgetbase.html" %}
+
+{% block content %}
+<h2 class="mb-3">📜 All Notices</h2>
+
+<form method="get" class="row mb-4">
+    <div class="col-md-4">
+        <input type="text" name="q" value="{{ search_query }}" placeholder="Search..." class="form-control">
+    </div>
+    <div class="col-md-3">
+        <select name="category" class="form-control">
+            <option value="">All Categories</option>
+            <option value="exam" {% if category_filter == "exam" %}selected{% endif %}>Exams</option>
+            <option value="holiday" {% if category_filter == "holiday" %}selected{% endif %}>Holidays</option>
+            <option value="event" {% if category_filter == "event" %}selected{% endif %}>Events</option>
+            <option value="general" {% if category_filter == "general" %}selected{% endif %}>General</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="urgency" class="form-control">
+            <option value="">All Urgency</option>
+            <option value="normal" {% if urgency_filter == "normal" %}selected{% endif %}>Normal</option>
+            <option value="urgent" {% if urgency_filter == "urgent" %}selected{% endif %}>Urgent</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+
+<div class="row">
+    {% for notice in notices %}
+        <div class="col-md-6 mb-3">
+            <div class="card p-3 {% if notice.urgency == 'urgent' %}urgent{% endif %}">
+                <h5>{{ notice.title }}</h5>
+                <p>{{ notice.content|linebreaks }}</p>
+                {% if notice.attachment %}
+                    <a href="{{ notice.attachment.url }}" class="btn btn-sm btn-outline-primary">📎 Download</a>
+                {% endif %}
+                <div class="mt-2">
+                    <span class="badge bg-primary">{{ notice.get_category_display }}</span>
+                    <span class="badge {% if notice.urgency == 'urgent' %}bg-danger{% else %}bg-success{% endif %}">
+                        {{ notice.get_urgency_display }}
+                    </span>
+                </div>
+                <small class="text-muted">
+                    Posted by {{ notice.uploaded_by.username }} on {{ notice.created_at|date:"d M Y, H:i" }}
+                </small>
+                {% if notice.expiry_date %}
+                    <br><small class="text-danger">Expires: {{ notice.expiry_date|date:"d M Y, H:i" }}</small>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>No notices yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+# Ignore database
+db.sqlite3
+
+# Ignore media folder
+media/
+
+# Ignore Python cache files
+_pycache_/
+*.pyc

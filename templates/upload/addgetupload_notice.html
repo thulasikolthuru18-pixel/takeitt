@@ -1,0 +1,71 @@
+{% extends 'base/addgetbase.html' %}
+
+{% block content %}
+<h2>✍ Upload New Notice</h2>
+<form method="POST" enctype="multipart/form-data" class="card p-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Content</label>
+        <textarea name="content" class="form-control" rows="4" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Category</label>
+        <select name="category" class="form-control">
+            <option value="exam">Exams</option>
+            <option value="holiday">Holidays</option>
+            <option value="event">Events</option>
+            <option value="general">General</option>
+        </select>
+    </div>
+    <!-- ⋮ Options button -->
+    <div class="dropdown mb-3">
+      <button type="button" class="btn btn-secondary" onclick="toggleOptions()">⋮ Options</button>
+    </div>
+
+    <!-- Hidden extra fields -->
+    <div id="extra-options" style="display:none;">
+      <!-- Expiry Date -->
+      <div class="mb-3">
+        <label>Expiry Date</label>
+        <input type="date" name="expiry_date" class="form-control">
+      </div>
+
+      <!-- Urgency -->
+      <div class="mb-3">
+        <label>Urgency</label>
+        <select name="urgency" class="form-control">
+          <option value="normal">Normal</option>
+          <option value="urgent">Urgent</option>
+        </select>
+      </div>
+    </div>
+    <!-- JavaScript for toggle -->
+<script>
+  function toggleOptions() {
+    const div = document.getElementById("extra-options");
+    if (div.style.display === "none") {
+      div.style.display = "block";
+    } else {
+      div.style.display = "none";
+    }
+  }
+</script>
+    <div class="mb-3">
+        <label>Attachment (PDF/Image)</label>
+        <input type="file" name="attachment" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Send Notice Via</label>
+        <select name="send_option" class="form-control">
+            <option value="website">Website Only</option>
+            <option value="whatsapp">WhatsApp Only</option>
+            <option value="both">Website + WhatsApp</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">✅ Upload & Send</button>
+</form>
+{% endblock %}
